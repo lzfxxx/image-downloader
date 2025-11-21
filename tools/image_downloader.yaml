@@ -4,30 +4,47 @@ identity:
   label:
     en_US: Image Downloader
     ja_JP: 画像ダウンローダー
-    zh_Hans: 图片下载器
+    zh_Hans: 图片下载器2
     pt_BR: Baixador de Imagens
 description:
   human:
-    en_US: Download an image from a URL
+    en_US: Download images from URL(s)
     ja_JP: URLから画像をダウンロード
     zh_Hans: 从URL下载图片
-    pt_BR: Baixar uma imagem a partir de uma URL
-  llm: A tool that downloads an image from a specified URL and returns it as a binary blob.
+    pt_BR: Baixar imagens a partir de URL(s)
+  llm: A tool that downloads images from specified URL(s) and returns them as binary blobs. Can download single or multiple images at once. Supports both single URL and URL array parameters.
 parameters:
   - name: image_url
     type: string
-    required: true
+    required: false
     label:
       en_US: Image URL
       ja_JP: 画像URL
       zh_Hans: 图片URL
       pt_BR: URL da Imagem
     human_description:
-      en_US: The URL of the image to download
+      en_US: The URL of a single image to download
       ja_JP: ダウンロードする画像のURL
-      zh_Hans: 要下载的图片URL
+      zh_Hans: 要下载的单个图片URL
       pt_BR: A URL da imagem para baixar
-    llm_description: The URL of the image to be downloaded
+    llm_description: The URL of a single image to be downloaded
+    form: llm
+  - name: image_urls
+    type: array
+    required: false
+    items:
+      type: string
+    label:
+      en_US: Image URLs
+      ja_JP: 画像URLリスト
+      zh_Hans: 图片URL列表
+      pt_BR: URLs das Imagens
+    human_description:
+      en_US: The URLs of the images to download (array of URLs)
+      ja_JP: ダウンロードする画像のURLリスト
+      zh_Hans: 要下载的图片URL列表（URL数组）
+      pt_BR: As URLs das imagens para baixar (array de URLs)
+    llm_description: An array of image URLs to be downloaded. Can download multiple images at once.
     form: llm
 extra:
   python:
