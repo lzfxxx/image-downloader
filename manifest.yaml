@@ -5,7 +5,7 @@ name: image-downloader
 label:
   en_US: Image Downloader
   ja_JP: 画像ダウンローダー
-  zh_Hans: 图片下载器
+  zh_Hans: 图片下载器2
   pt_BR: Baixador de Imagens
 description:
   en_US: Download images from URLs
